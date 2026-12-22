@@ -9,7 +9,7 @@ body {
   color: #ecebf2;
   font-family: 'Roboto', sans-serif;
   font-weight: 180;
-  font-size: 18px;
+  font-size: clamp(18px, 1.4vw, 30px);
   line-height: 1.65;
 }
 
@@ -44,28 +44,27 @@ body {
 }
 
 .hello {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px clamp(24px, 3vw, 56px);
+  padding: 16px max(24px, 5vw);
   background-color: rgb(63, 64, 109);
 }
 
-.hello-inner,
-.content {
-  box-sizing: border-box;
-  max-width: 808px;
-  margin: 0 auto;
-  padding: 64px 24px;
-}
-
-.hello-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 28px;
-  padding-bottom: 28px;
-}
-
 .hello h1 {
-  font-size: clamp(34px, 6vw, 48px);
+  margin-right: auto;
+  font-size: clamp(26px, 2.4vw, 46px);
+}
+
+.hello h1 a {
+  color: white;
+  text-decoration: none;
+}
+
+.hello nav {
+  display: flex;
+  gap: clamp(24px, 3vw, 56px);
 }
 
 .cat-link {
@@ -74,37 +73,43 @@ body {
 
 .cat {
   display: block;
-  width: 72px;
+  width: clamp(56px, 4vw, 80px);
   height: auto;
 }
 
 .content {
-  display: grid;
-  gap: 72px;
-}
-
-.content section {
-  scroll-margin-top: 24px;
+  padding: 64px max(24px, 5vw);
 }
 
 .content h2 {
   display: inline-block;
   border-bottom: solid rgb(63, 64, 109);
   margin-bottom: 20px;
-  font-size: 32px;
+  font-size: 1.35em;
 }
 
 .content h3 {
-  font-size: 20px;
+  font-size: 1.12em;
   font-weight: 500;
 }
 
 .story + .story {
-  margin-top: 40px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
 }
 
-.story h3 + p {
-  margin-top: 8px;
+.story-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.years {
+  flex-shrink: 0;
+  color: #b9badf;
 }
 
 .intro p + p {
@@ -117,13 +122,13 @@ body {
   gap: 8px 28px;
 }
 
-.contact a {
+.page .link {
   position: relative;
   color: white;
   text-decoration: none;
 }
 
-.contact a::after {
+.link::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -134,17 +139,18 @@ body {
   transition: width .2s;
 }
 
-.contact a:hover::after {
+.link:hover::after,
+.link[aria-current]::after {
   width: 100%;
 }
 
 @media (max-width: 640px) {
-  .cat {
-    width: 60px;
+  .hello nav {
+    order: 1;
+    width: 100%;
   }
 
   .content {
-    gap: 56px;
     padding-top: 48px;
   }
 }

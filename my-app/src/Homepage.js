@@ -16,23 +16,55 @@ function withLinks(text) {
 
 function Entries({ items }) {
   return items.map((item) => (
-    <article className="story reveal" key={item.title}>
-      <h3>{withLinks(item.title)}</h3>
+    <article className="story reveal" key={item.text}>
+      <div className="story-heading">
+        <h3>{withLinks(item.title)}</h3>
+        {item.years && <span className="years">{item.years}</span>}
+      </div>
       <p>{withLinks(item.text)}</p>
     </article>
   ));
 }
 
+function Intro() {
+  return (
+    <section className="intro reveal">
+      <p>
+        I'm a Computer Engineering major at the University of Washington.
+        I love focusing on building scalable systems with thoughtful design.
+      </p>
+      <p>
+        Outside of school, I enjoy playing board games with my friends and family,
+        spending time playing with my cats, and love trying new foods.
+      </p>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <p className="contact reveal">
+      <a className="link" href="mailto:hernandez2700.k@gmail.com">Email</a>
+      <a className="link" href="https://www.linkedin.com/in/kevin-hernandez-ramos" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a className="link" href="https://drive.google.com/file/d/1BxMUV7oJeT57csYIJyCl3VBeV8sZTLfT/view?usp=sharing" target="_blank" rel="noreferrer">Resume</a>
+    </p>
+  );
+}
+
+// Each section opens from its link in the header, at /#work, /#projects or /#contact.
+const sections = [
+  { id: 'work', name: 'Work', content: <Entries items={work}/> },
+  { id: 'projects', name: 'Projects', content: <Entries items={projects}/> },
+  { id: 'contact', name: 'Contact', content: <Contact/> },
+];
+
 function Homepage() {
   const { hash } = useLocation();
-
-  // Lets links like /#projects open at that section.
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-  }, [hash]);
+  const current = sections.find((section) => hash === `#${section.id}`);
 
   // Text floats in the first time you scroll to it, then stays.
   useEffect(() => {
+    window.scrollTo(0, 0);
     const observer = new IntersectionObserver((entries) => {
       entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
         entry.target.classList.add('visible');
@@ -41,7 +73,7 @@ function Homepage() {
     }, { threshold: 0.2 });
     document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, []);
+  }, [current]);
 
   return (
     <>
@@ -51,44 +83,31 @@ function Homepage() {
 
       <div className="page">
         <header className="hello">
-          <div className="hello-inner">
-            <h1>Hi, I’m Kevin</h1>
-            <Link to="/gallery" className="cat-link">
-              <img className="cat" src={catHeader} alt="Gallery"/>
-            </Link>
-          </div>
+          <h1><Link to="/">Hi, I’m Kevin!</Link></h1>
+          <nav>
+            {sections.map((section) => (
+              <Link
+                key={section.id}
+                className="link"
+                to={`/#${section.id}`}
+                aria-current={section === current ? 'page' : undefined}
+              >
+                {section.name}
+              </Link>
+            ))}
+          </nav>
+          <Link to="/gallery" className="cat-link">
+            <img className="cat" src={catHeader} alt="Gallery"/>
+          </Link>
         </header>
 
-        <main className="content">
-          <section id="about" className="intro reveal">
-            <p>
-              I'm a Computer Engineering major at the University of Washington.
-              I love focusing on building scalable systems with thoughtful design.
-            </p>
-            <p>
-              Outside of school, I enjoy playing board games with my friends and family,
-              spending time playing with my cats, and love trying new foods.
-            </p>
-          </section>
-
-          <section id="work">
-            <h2 className="reveal">Work</h2>
-            <Entries items={work}/>
-          </section>
-
-          <section id="projects">
-            <h2 className="reveal">Projects</h2>
-            <Entries items={projects}/>
-          </section>
-
-          <section id="contact">
-            <h2 className="reveal">Contact</h2>
-            <p className="contact reveal">
-              <a href="mailto:hernandez2700.k@gmail.com">Email</a>
-              <a href="https://www.linkedin.com/in/kevin-hernandez-ramos" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://drive.google.com/file/d/1BxMUV7oJeT57csYIJyCl3VBeV8sZTLfT/view?usp=sharing" target="_blank" rel="noreferrer">Resume</a>
-            </p>
-          </section>
+        <main className="content" key={current?.id}>
+          {current ? (
+            <section>
+              <h2 className="reveal">{current.name}</h2>
+              {current.content}
+            </section>
+          ) : <Intro/>}
         </main>
       </div>
     </>
