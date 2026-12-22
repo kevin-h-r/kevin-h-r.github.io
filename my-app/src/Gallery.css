@@ -1,0 +1,18 @@
+.all-pictures {
+  text-align: center;
+}
+
+.gallery {
+  color: white;
+  background-color: #1f2023;
+  cursor: url("./paw.png"), auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: 0;
+}
+
+.pictures {
+  font-family:'Roboto', sans-serif;
+  font-weight: 180;
+}
